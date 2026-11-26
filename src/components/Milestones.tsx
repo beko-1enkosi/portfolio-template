@@ -143,7 +143,7 @@ const categories: MilestoneCategory[] = [
       {
         title: "Entelect Hack<IT> Community Hackathon 2026",
         description:
-            "In this five-hour solo coding challenge, I used Python to manage four simulated gardens on the fictional planet Photospheria, deciding what to plant, where, and when to keep different species alive. After analysing the simulation logs, I discovered that oak trees were outcompeting other plants. By planting roses earlier and delaying the oaks, I nearly tripled my Level 2 score. I finished 76th overall with a combined score of 956,796,064, taking away valuable lessons in root cause analysis, debugging, and experimentation.",
+            "Competed solo in a five-hour Python simulation challenge, managing four virtual gardens. Analysing logs helped me refine my planting strategy, nearly triple my Level 2 score, and finish 76th overall.",
         images: [entelect],
         tags: [
             "Python",
@@ -157,14 +157,14 @@ const categories: MilestoneCategory[] = [
       {
         title: "Fundamentals of Bioinformatics | UDGAM AI",
         description:
-          "I participated in Part 2 of the UDGAM AI Weekly Lecture Series, Fundamentals of Bioinformatics, organised by the UDGAM AI & Health Research Center. It was another opportunity to keep exploring the connection between my Life Sciences background and computing.",
+          "Joined Part 2 of UDGAM AI’s Fundamentals of Bioinformatics lecture series, exploring the intersection of life sciences and computing.",
         images: [udgamBioinformatics],
         tags: ["Bioinformatics", "Life Sciences", "Computational Biology", "Continuous Learning"],
       },
       {
         title: "Canvathon Africa 2026",
         description:
-            "As part of a team of three, I helped rebrand Upthink Digital by creating a brand kit, promotional flyer, and website landing page. Coming from software development, this challenge pushed me to explore branding, typography, colour, and user experience. We didn't win, but I walked away with new skills, a greater appreciation for design, and even more curiosity.",
+            "Worked with a team of three to rebrand Upthink Digital, creating a brand kit, promotional flyer and landing page while exploring visual design and user experience.",
         images: [canvathon],
         tags: [
             "Brand Identity",
@@ -178,7 +178,7 @@ const categories: MilestoneCategory[] = [
       {
         title: "GirlCode Hackathon 2026",
         description:
-            "During the GirlCode Johannesburg Hackathon, my team and I built and presented FibreFit, a platform helping South Africans explore fibre options, compare packages, report connectivity issues, and make smarter decisions about switching providers. It was an exciting weekend of coding, problem-solving, and collaboration. Beyond the technical experience, I loved connecting with other women in tech, exchanging ideas, and seeing what we could build together under pressure.",
+            "Co-built and presented FibreFit at the GirlCode Johannesburg Hackathon, helping South Africans compare fibre packages and report connectivity issues while collaborating under pressure.",
         images: [girlcode],
         tags: [
             "React",
@@ -192,7 +192,7 @@ const categories: MilestoneCategory[] = [
       {
         title: "HMW DNA Extraction Jamboree 2026",
         description:
-            "I participated in the High Molecular Weight (HMW) DNA Extraction Jamboree at the University of Pretoria Genomics Laboratory, where I gained hands-on experience with plant nuclei isolation and DNA extraction using QIAGEN and Thermo Fisher Scientific kits. It was my first time working with magnetic bead-based DNA extraction. Although my sample didn't produce the results I'd hoped for, the experience taught me the value of troubleshooting, patience, and understanding why experiments don't always go as planned.",
+            "Practised plant nuclei isolation and high-molecular-weight DNA extraction at the University of Pretoria, gaining experience with magnetic bead techniques and laboratory troubleshooting.",
         images: [jamboree],
         tags: [
             "Molecular Biology",
@@ -206,7 +206,7 @@ const categories: MilestoneCategory[] = [
       {
         title: "Monkey & River × Momentum Hackathon 2026",
         description:
-            "Participating in the Monkey & River × Momentum Hackathon was an opportunity to collaborate with talented developers, explore AI in the insurance industry, and turn an idea into a working prototype under pressure. Beyond our third-place finish, I gained valuable experience in teamwork, problem-solving, and building with real industry challenges in mind. It reminded me how much I enjoy learning from others and creating something meaningful together.",
+            "Collaborated on an AI-powered insurance prototype at the Monkey & River × Momentum Hackathon, finishing third and gaining experience in teamwork and industry-focused problem-solving.",
         images: [monkeyParticipation],
         tags: [
             "AI",
@@ -220,7 +220,7 @@ const categories: MilestoneCategory[] = [
       {
         title: "NGS Open Day 2026 | University of Pretoria",
         description:
-            "I attended the Next Generation Sequencing (NGS) Open Day at the University of Pretoria, where researchers and industry experts shared advances in genomics, sequencing technologies, and bioinformatics. With my background in Life Sciences and growing experience in software engineering, I was especially interested in how computational tools help us understand biological data. The experience strengthened my interest in combining biology and technology, particularly in genomics and computational research.",
+            "Attended the University of Pretoria’s NGS Open Day to explore advances in genomics, sequencing and bioinformatics, strengthening my interest in computational biology.",
         images: [upOpenDay],
         tags: [
             "Genomics",
@@ -234,7 +234,7 @@ const categories: MilestoneCategory[] = [
       {
         title: "Google Johannesburg Data Challenge | Zindi",
         description:
-            "I participated in the Google Johannesburg Data Challenge, hosted on Zindi, which focused on identifying service delivery inequalities across Gauteng. The challenge explored how machine learning and household survey data could help predict gaps in essential services such as water, sanitation, electricity, and refuse removal. It was an opportunity to explore how data science can go beyond predictions to support real-world decision-making, identify underserved communities, and help direct resources where they are needed most.",
+            "Joined Zindi’s Google Johannesburg Data Challenge, exploring how machine learning and household survey data can highlight service delivery inequalities across Gauteng.",
         images: [zindi],
         tags: [
             "Data Science",

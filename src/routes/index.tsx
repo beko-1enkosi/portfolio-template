@@ -16,6 +16,7 @@ import Milestones from "@/components/Milestones";
 import Skills from "@/components/Skills";
 
 import airatlasImage from "@/assets/bekolenkosi/projects/airatlas.png";
+import biocascadeImage from "@/assets/bekolenkosi/projects/biocascade.png";
 import robotWorldsImage from "@/assets/bekolenkosi/projects/robot-worlds.png";
 import healthsafeImage from "@/assets/bekolenkosi/projects/healthsafe.png";
 import beyondPinkImage from "@/assets/bekolenkosi/projects/beyondpink.png";
@@ -38,7 +39,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Explore Bekolenkosi, the portfolio of Thobeka Nkosi, a software engineer with a background in Life Sciences. Projects spanning Java, AI, cloud infrastructure, data, and health technology.",
+          "Explore Bekolenkosi, the portfolio of Thobeka Nkosi, a software engineer with a BSc in Life Sciences. Projects spanning Java, AI, cloud infrastructure, data, and health technology.",
       },
       { property: "og:title", content: "Thobeka Nkosi | Bekolenkosi" },
       {
@@ -61,7 +62,7 @@ export const Route = createFileRoute("/")({
             "@id": "#person",
             name: "Thobeka Nkosi",
             alternateName: "Bekolenkosi",
-            description: "Software engineer with a background in Biochemistry and Physiology.",
+            description: "Software engineer with a BSc in Life Sciences.",
             sameAs: [LINKS.linkedin, LINKS.github, LINKS.instagram, LINKS.x],
           },
           { "@type": "WebSite", name: "Bekolenkosi — Thobeka Nkosi" },
@@ -99,7 +100,7 @@ const say = (id: string, text: string, fade = true) => {
   window.dispatchEvent(new CustomEvent<CursorComment>("cursor-comment", { detail: { id, text, fade } }));
 };
 
-// The image opens the live site; the arrow opens the code.
+// Hosted projects: image and arrow open the live app. Source code remains a separate link.
 
 
 const projects = [
@@ -107,13 +108,38 @@ const projects = [
     number: "01",
     title: "AirAtlas",
     image: airatlasImage,
-    tags: ["Data", "Python", "FastAPI", "React", "DuckDB", "ETL"],
+    tags: [
+      "Data",
+      "Python",
+      "ETL",
+      "Apache Airflow",
+      "PostgreSQL",
+      "SQL",
+      "dbt",
+      "FastAPI",
+      "React",
+      "DuckDB",
+      "OpenAQ API",
+      "Open-Meteo",
+      "GitHub Actions",
+    ],
     blurb:
       "An environmental data platform bringing South Africa's air quality and weather observations together in one place.",
     code: "https://github.com/beko-1enkosi/airatlas",
+    live: "https://airatlas-three.vercel.app/",
   },
   {
     number: "02",
+    title: "BioCascade",
+    image: biocascadeImage,
+    tags: ["Data", "HealthTech", "Python", "Flask", "DuckDB", "scikit-learn", "SHAP", "JavaScript", "Docker", "GitHub Actions"],
+    blurb:
+      "An explainable machine learning application exploring interactions between cardiovascular, metabolic and renal biomarkers through dual Random Forest models and interactive SHAP visualisations.",
+    code: "https://github.com/beko-1enkosi/BioCascade",
+    live: "https://biocascade.onrender.com/",
+  },
+  {
+    number: "03",
     title: "Robot Worlds",
     image: robotWorldsImage,
     tags: ["Java", "OOP", "Sockets", "Threads", "Multiplayer"],
@@ -122,7 +148,7 @@ const projects = [
     code: "https://github.com/beko-1enkosi/robot-world",
   },
   {
-    number: "03",
+    number: "04",
     title: "HealthSafe",
     image: healthsafeImage,
     tags: [
@@ -136,9 +162,10 @@ const projects = [
     blurb:
       "A hospital operations backend built from five Java microservices, integrating ward data, staffing calculations, and equipment alerts through REST APIs and ActiveMQ. Containerised with Docker and orchestrated using Kubernetes.",
     code: "https://github.com/beko-1enkosi/sin-000-healthsafe",
+
   },
   {
-    number: "04",
+    number: "05",
     title: "BeyondPink & Brea",
     image: beyondPinkImage,
     tags: [
@@ -151,6 +178,7 @@ const projects = [
     blurb:
       "An inclusive breast health education and support platform, bringing together science, technology, and community.",
     code: "https://github.com/beko-1enkosi/beyond-pink",
+    live: "https://beyond-pink.lovable.app/",
   },
 ];
 
@@ -1480,11 +1508,16 @@ function Works({
 
               {/* Project image */}
               <a
-                href={project.code}
+                href={project.live ?? project.code}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="block overflow-hidden border border-border bg-muted"
-                data-cursor="view on github ↗"
+                aria-label={
+                  project.live
+                    ? `Explore ${project.title} live application`
+                    : `View ${project.title} on GitHub`
+                }
+                data-cursor={project.live ? "explore live ↗" : "view on github ↗"}
               >
                 <img
                   src={project.image}
@@ -1525,16 +1558,31 @@ function Works({
                       </span>
                     ))}
                   </div>
-                </div>
 
-                {/* GitHub arrow */}
-                <Button asChild variant="paper" size="icon">
+                  {/* Separate GitHub link: always available, even when a live app exists. */}
                   <a
                     href={project.code}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`${project.title} on GitHub`}
+                    className="mt-4 inline-block text-sm font-medium text-[#704582] underline underline-offset-4 hover:text-[#5C3268]"
                     data-cursor="read the code ↗"
+                  >
+                    view source code ↗
+                  </a>
+                </div>
+
+                {/* Live application arrow (GitHub fallback for projects without a deployment) */}
+                <Button asChild variant="paper" size="icon">  
+                  <a
+                    href={project.live ?? project.code}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={
+                      project.live
+                        ? `Open ${project.title} live application`
+                        : `View ${project.title} on GitHub`
+                    }
+                    data-cursor={project.live ? "try it live ↗" : "read the code ↗"}
                   >
                     <ArrowUpRight className="h-5 w-5" />
                   </a>
